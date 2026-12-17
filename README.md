@@ -1,6 +1,6 @@
 # Pas d'Or
 
-Prototype responsive de boutique e-commerce premium pour bijouterie contemporaine.
+Boutique responsive de bijoux maison et création sur mesure.
 
 ## Lancer le site
 
@@ -10,7 +10,7 @@ npm start
 
 Puis ouvrir `http://localhost:4173`.
 
-## Inclure
+## Fonctionnalités
 
 - Collection responsive et filtrable
 - Recherche de produits
@@ -20,3 +20,7 @@ Puis ouvrir `http://localhost:4173`.
 - Simulateur sur mesure avec photo de référence, matières et gravure
 - Inscription newsletter
 - Parcours mobile avec menu dédié
+
+## Déploiement
+
+Le workflow GitHub Actions publie automatiquement le site sur GitHub Pages à chaque mise à jour de `main`. Le domaine `pasdor.fr` est déclaré dans `CNAME`; configurez les DNS chez votre registraire pour pointer vers GitHub Pages.
