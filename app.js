@@ -1,8 +1,10 @@
 const products = [
-  { id: 1, name: "Aube", detail: "Bague d'éternité · Or 18 carats", price: 890, category: "bague", type: "ring", tag: "Nouveau" },
-  { id: 2, name: "Éclipse", detail: "Collier sculptural · Or recyclé", price: 1240, category: "collier", type: "collier", tag: "Signature" },
-  { id: 3, name: "Ondée", detail: "Créoles · Or 18 carats", price: 720, category: "boucle", type: "boucle", tag: "Pièce unique" },
-  { id: 4, name: "Ligne", detail: "Bracelet fin · Diamant 0,05 ct", price: 980, category: "bracelet", type: "bracelet", tag: "Édition limitée" }
+  { id: 1, name: "Cubana n°1", detail: "Chaîne cubana · Or 18 carats", price: 1890, category: "cubana", type: "collier", tag: "Maison" },
+  { id: 2, name: "Chief", detail: "Médaille chef · Or 18 carats", price: 980, category: "chief", type: "collier", tag: "Best-seller" },
+  { id: 3, name: "Médaillon Héritage", detail: "Médaillon gravable · Or 18 carats", price: 1240, category: "medaillon", type: "ring", tag: "Personnalisable" },
+  { id: 4, name: "Gourmette Signature", detail: "Gourmette · Prénom gravé", price: 890, category: "torsade", type: "bracelet", tag: "Sur mesure" },
+  { id: 5, name: "Torsade Solaire", detail: "Chaîne torsadée · Or 18 carats", price: 1450, category: "torsade", type: "collier", tag: "Nouveau" },
+  { id: 6, name: "Médaillon Édition", detail: "Médaillon choix de face · Argent 925", price: 420, category: "medaillon", type: "ring", tag: "Édition maison" }
 ];
 
 let cart = JSON.parse(localStorage.getItem("pasdor-cart") || "[]");
@@ -147,6 +149,80 @@ document.getElementById("newsletterForm").addEventListener("submit", event => {
   const email = document.getElementById("email");
   document.getElementById("formMessage").textContent = "Merci — vous êtes inscrit.";
   email.value = "";
+});
+
+let selectedJewel = "Chaîne cubaine";
+let selectedMetal = "Or 18 carats";
+let selectedMetalPrice = 0;
+
+function updateBuilderPrice() {
+  const typePrices = {
+    "Chaîne cubaine": 1290,
+    "Chaîne torsadée": 990,
+    "Gourmette": 790,
+    "Médaillon": 890
+  };
+  const engravingPrice = document.getElementById("engravingInput").value.trim() ? 60 : 0;
+  const price = typePrices[selectedJewel] + selectedMetalPrice + engravingPrice;
+  document.getElementById("builderPrice").textContent = `À partir de ${formatPrice(price)}`;
+}
+
+document.getElementById("jewelOptions").addEventListener("click", event => {
+  const choice = event.target.closest(".choice");
+  if (!choice) return;
+  document.querySelectorAll("#jewelOptions .choice").forEach(button => button.classList.remove("active"));
+  choice.classList.add("active");
+  selectedJewel = choice.dataset.type;
+  updateBuilderPrice();
+});
+
+document.getElementById("metalOptions").addEventListener("click", event => {
+  const choice = event.target.closest(".choice");
+  if (!choice) return;
+  document.querySelectorAll("#metalOptions .choice").forEach(button => button.classList.remove("active"));
+  choice.classList.add("active");
+  selectedMetal = choice.dataset.metal;
+  selectedMetalPrice = Number(choice.dataset.price);
+  updateBuilderPrice();
+});
+
+document.getElementById("engravingInput").addEventListener("input", updateBuilderPrice);
+
+const uploadArea = document.getElementById("uploadArea");
+const referencePhoto = document.getElementById("referencePhoto");
+uploadArea.addEventListener("click", () => referencePhoto.click());
+referencePhoto.addEventListener("change", () => {
+  const file = referencePhoto.files[0];
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) {
+    showToast("La photo dépasse la taille maximale de 10 Mo");
+    referencePhoto.value = "";
+    return;
+  }
+  if (!/^image\/(jpeg|png|heic|heif)$/.test(file.type) && !/\.(jpe?g|png|heic|heif)$/i.test(file.name)) {
+    showToast("Format de photo non pris en charge");
+    referencePhoto.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const preview = document.getElementById("referencePreview");
+    preview.src = reader.result;
+    preview.hidden = false;
+    document.getElementById("uploadEmpty").hidden = true;
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("requestQuote").addEventListener("click", () => {
+  const engraving = document.getElementById("engravingInput").value.trim();
+  const price = document.getElementById("builderPrice").textContent;
+  const subject = encodeURIComponent(`Demande sur mesure — ${selectedJewel}`);
+  const body = encodeURIComponent(
+    `Bonjour Pas d'Or,\n\nJe souhaite créer : ${selectedJewel}\nMatière : ${selectedMetal}\nPrénom gravé : ${engraving || "Sans gravure"}\n${price}\n\nJe joins ma photo de référence à cet e-mail.\n`
+  );
+  window.location.href = `mailto:bonjour@pasdor.fr?subject=${subject}&body=${body}`;
+  showToast("Votre demande de devis est prête dans votre messagerie");
 });
 
 document.getElementById("checkoutButton").addEventListener("click", () => {

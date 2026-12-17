@@ -23,6 +23,7 @@
       <nav class="nav" id="nav" aria-label="Navigation principale">
         <a href="#nouveautes">Nouveautés</a>
         <a href="#collection">Bijoux</a>
+        <a href="#sur-mesure">Sur mesure</a>
         <a href="#atelier">Notre savoir-faire</a>
       </nav>
       <div class="header-actions">
@@ -73,12 +74,73 @@
           </div>
           <div class="filters" id="filters" aria-label="Filtrer les bijoux">
             <button class="filter active" data-filter="all">Tout</button>
-            <button class="filter" data-filter="bague">Bagues</button>
-            <button class="filter" data-filter="collier">Colliers</button>
-            <button class="filter" data-filter="boucle">Boucles</button>
+            <button class="filter" data-filter="cubana">Cubana</button>
+            <button class="filter" data-filter="chief">Chief</button>
+            <button class="filter" data-filter="medaillon">Médaillons</button>
+            <button class="filter" data-filter="torsade">Torsadées</button>
           </div>
         </div>
         <div class="products" id="products"></div>
+      </section>
+
+      <section class="custom-builder" id="sur-mesure">
+        <div class="builder-copy">
+          <p class="eyebrow">Création sur mesure</p>
+          <h2>Votre bijou,<br>façonné pour vous.</h2>
+          <p>Envoyez une photo de référence. Choisissez la matière, la taille et la gravure. Notre atelier vous prépare une proposition personnalisée avant fabrication.</p>
+          <div class="builder-steps">
+            <span><b>01</b> Photo ou modèle</span>
+            <span><b>02</b> Choix du bijou</span>
+            <span><b>03</b> Gravure & finitions</span>
+          </div>
+        </div>
+
+        <div class="builder">
+          <div class="upload-area" id="uploadArea">
+            <img id="referencePreview" alt="Aperçu de votre photo de bijou" hidden />
+            <div class="upload-empty" id="uploadEmpty">
+              <span class="upload-icon">＋</span>
+              <b>Ajouter une photo</b>
+              <small>JPG, PNG ou HEIC · 10 Mo max</small>
+            </div>
+            <input id="referencePhoto" type="file" accept="image/jpeg,image/png,image/heic,image/heif" hidden />
+          </div>
+
+          <div class="builder-controls">
+            <fieldset>
+              <legend>Type de bijou</legend>
+              <div class="option-grid" id="jewelOptions">
+                <button type="button" class="choice active" data-type="Chaîne cubaine">Chaîne cubaine</button>
+                <button type="button" class="choice" data-type="Chaîne torsadée">Chaîne torsadée</button>
+                <button type="button" class="choice" data-type="Gourmette">Gourmette</button>
+                <button type="button" class="choice" data-type="Médaillon">Médaillon</button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Matière</legend>
+              <div class="option-grid metal-options" id="metalOptions">
+                <button type="button" class="choice active" data-metal="Or 18 carats" data-price="0">Or 18 ct</button>
+                <button type="button" class="choice" data-metal="Or 14 carats" data-price="-180">Or 14 ct</button>
+                <button type="button" class="choice" data-metal="Argent 925" data-price="-420">Argent 925</button>
+                <button type="button" class="choice" data-metal="Palladium" data-price="620">Palladium</button>
+              </div>
+            </fieldset>
+
+            <label class="engraving">
+              <span>Prénom à graver <small>Optionnel · 12 caractères</small></span>
+              <input id="engravingInput" type="text" maxlength="12" placeholder="Exemple : Malik" />
+            </label>
+
+            <div class="builder-estimate">
+              <div>
+                <span>Estimation indicative</span>
+                <strong id="builderPrice">À partir de 1 290 €</strong>
+              </div>
+              <button type="button" class="button button-dark" id="requestQuote">Demander un devis <span>→</span></button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="atelier" id="atelier">
@@ -116,6 +178,7 @@
         <b>La maison</b>
         <a href="#atelier">Notre atelier</a>
         <a href="#collection">Les créations</a>
+        <a href="#sur-mesure">Bijou sur mesure</a>
         <a href="#">Notre engagement</a>
       </div>
       <div>
