@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17130f" />
+    <meta name="description" content="Pas d'Or — bijoux contemporains, pièces artisanales en or et créations pensées pour durer." />
+    <title>Pas d'Or — Bijoux contemporains</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement">Livraison offerte dès 150 € — Retours sous 30 jours</div>
+
+    <header class="header" id="header">
+      <button class="icon-button menu-button" id="menuButton" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <a class="brand" href="#" aria-label="Pas d'Or, accueil">
+        <span>PAS D'OR</span>
+        <small>PARIS · DEPUIS 2026</small>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#nouveautes">Nouveautés</a>
+        <a href="#collection">Bijoux</a>
+        <a href="#atelier">Notre savoir-faire</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="searchButton" aria-label="Rechercher">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+        <button class="icon-button cart-button" id="cartButton" aria-label="Ouvrir le panier">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.5 13h-13L4 7Z"></path><path d="M9 7V5a3 3 0 0 1 6 0v2"></path></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="nouveautes">
+        <div class="hero-copy">
+          <p class="eyebrow">Collection nº 01</p>
+          <h1>L'éclat qui<br><em>reste.</em></h1>
+          <p>Des bijoux essentiels, façonnés à la main en France dans des matières choisies pour traverser le temps.</p>
+          <a class="button button-dark" href="#collection">Découvrir la collection <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-label="Collier sculptural en or">
+          <div class="halo"></div>
+          <div class="necklace">
+            <div class="chain chain-left"></div>
+            <div class="chain chain-right"></div>
+            <div class="pendant"></div>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <span>01</span>
+          <div><b>Nouvelle collection</b><small>Pièces limitées</small></div>
+        </div>
+      </section>
+
+      <section class="promise-bar" aria-label="Nos engagements">
+        <div><strong>Or recyclé</strong><span>18 carats, traçable</span></div>
+        <div><strong>Fait main</strong><span>Dans notre atelier parisien</span></div>
+        <div><strong>À vie</strong><span>Entretien et réparation</span></div>
+        <div><strong>Livraison</strong><span>Offerte en France</span></div>
+      </section>
+
+      <section class="collection" id="collection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Sélection</p>
+            <h2>Nos pièces signatures</h2>
+          </div>
+          <div class="filters" id="filters" aria-label="Filtrer les bijoux">
+            <button class="filter active" data-filter="all">Tout</button>
+            <button class="filter" data-filter="bague">Bagues</button>
+            <button class="filter" data-filter="collier">Colliers</button>
+            <button class="filter" data-filter="boucle">Boucles</button>
+          </div>
+        </div>
+        <div class="products" id="products"></div>
+      </section>
+
+      <section class="atelier" id="atelier">
+        <div class="atelier-visual">
+          <div class="workbench">
+            <div class="ring-tool"></div>
+            <div class="gold-shavings"></div>
+          </div>
+        </div>
+        <div class="atelier-copy">
+          <p class="eyebrow">Le geste juste</p>
+          <h2>De nos mains<br>à votre histoire.</h2>
+          <p>Chaque pièce naît dans notre atelier, dessinée puis façonnée lentement. Nous travaillons peu de matière, beaucoup d'attention.</p>
+          <a class="text-link" href="#footer">Découvrir notre démarche <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="newsletter">
+        <div>
+          <p class="eyebrow">Le journal Pas d'Or</p>
+          <h2>Une lettre rare.</h2>
+        </div>
+        <form id="newsletterForm">
+          <label class="sr-only" for="email">Adresse e-mail</label>
+          <input id="email" type="email" placeholder="Votre adresse e-mail" required />
+          <button type="submit" aria-label="S'inscrire">→</button>
+        </form>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <a class="brand footer-brand" href="#"><span>PAS D'OR</span><small>PARIS</small></a>
+      <div>
+        <b>La maison</b>
+        <a href="#atelier">Notre atelier</a>
+        <a href="#collection">Les créations</a>
+        <a href="#">Notre engagement</a>
+      </div>
+      <div>
+        <b>Besoin d'aide</b>
+        <a href="mailto:bonjour@pasdor.fr">Contact</a>
+        <a href="#">Livraison & retours</a>
+        <a href="#">Guide des tailles</a>
+      </div>
+      <div>
+        <b>Suivez-nous</b>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pas d'Or</span>
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+      </div>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h2>Votre panier <span id="drawerCount">(0)</span></h2>
+        <button class="icon-button" id="closeCart" aria-label="Fermer le panier">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer" id="cartFooter">
+        <div><span>Total</span><strong id="cartTotal">0 €</strong></div>
+        <button class="button button-dark" id="checkoutButton">Finaliser la commande <span>→</span></button>
+      </div>
+    </aside>
+
+    <div class="search-panel" id="searchPanel" aria-hidden="true">
+      <div class="search-inner">
+        <button class="icon-button close-search" id="closeSearch" aria-label="Fermer la recherche">×</button>
+        <label for="searchInput">Que recherchez-vous ?</label>
+        <div class="search-field">
+          <input id="searchInput" type="search" placeholder="Bague, collier..." />
+          <button id="searchSubmit" aria-label="Lancer la recherche">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
